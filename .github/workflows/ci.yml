@@ -32,7 +32,7 @@ jobs:
           value: '["macos-latest"]'
       - name: Cancel the run on failure
         if: failure()
-        uses: pyrlyn/ci/.github/actions/cancel-run@9675ff42a0e3785beabccb68b0e4fa65910de453 # main
+        uses: pyrlyn-archive/ci-old/.github/actions/cancel-run@9675ff42a0e3785beabccb68b0e4fa65910de453 # main
 
   dart:
     permissions:
@@ -84,7 +84,7 @@ jobs:
         run: sh tests/release_artefacts.sh
       - name: Cancel the run on failure
         if: failure()
-        uses: pyrlyn/ci/.github/actions/cancel-run@9675ff42a0e3785beabccb68b0e4fa65910de453 # main
+        uses: pyrlyn-archive/ci-old/.github/actions/cancel-run@9675ff42a0e3785beabccb68b0e4fa65910de453 # main
 
   pana:
     permissions:
@@ -105,7 +105,7 @@ jobs:
         run: dart pub global run pana --no-warning --exit-code-threshold 140 packages/bindsmith_runtime
       - name: Cancel the run on failure
         if: failure()
-        uses: pyrlyn/ci/.github/actions/cancel-run@9675ff42a0e3785beabccb68b0e4fa65910de453 # main
+        uses: pyrlyn-archive/ci-old/.github/actions/cancel-run@9675ff42a0e3785beabccb68b0e4fa65910de453 # main
 
   examples:
     permissions:
@@ -174,7 +174,7 @@ jobs:
         run: flutter build web --debug
       - name: Cancel the run on failure
         if: failure()
-        uses: pyrlyn/ci/.github/actions/cancel-run@9675ff42a0e3785beabccb68b0e4fa65910de453 # main
+        uses: pyrlyn-archive/ci-old/.github/actions/cancel-run@9675ff42a0e3785beabccb68b0e4fa65910de453 # main
 
   revert-on-failure:
     name: revert-on-failure
@@ -240,7 +240,7 @@ jobs:
           git push origin HEAD:main
       - name: Cancel the run on failure
         if: failure()
-        uses: pyrlyn/ci/.github/actions/cancel-run@9675ff42a0e3785beabccb68b0e4fa65910de453 # main
+        uses: pyrlyn-archive/ci-old/.github/actions/cancel-run@9675ff42a0e3785beabccb68b0e4fa65910de453 # main
 
   gate:
     permissions:
@@ -258,4 +258,4 @@ jobs:
           needs: ${{ toJSON(needs) }}
       - name: Cancel the run on failure
         if: failure()
-        uses: pyrlyn/ci/.github/actions/cancel-run@9675ff42a0e3785beabccb68b0e4fa65910de453 # main
+        uses: pyrlyn-archive/ci-old/.github/actions/cancel-run@9675ff42a0e3785beabccb68b0e4fa65910de453 # main
