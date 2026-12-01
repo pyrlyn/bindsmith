@@ -28,7 +28,7 @@ permissions:
 
 jobs:
   sync:
-    uses: pyrlyn-archive/ci-old/.github/workflows/sync-docs.yml@4e652d891cc6e6f0be316eda1a1f9630d76a8b7e # main
+    uses: pyrlyn-archive/ci-old/.github/workflows/sync-docs.yml@9675ff42a0e3785beabccb68b0e4fa65910de453 # main
     permissions:
       contents: read
     with:
