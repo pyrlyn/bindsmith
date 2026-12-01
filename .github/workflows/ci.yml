@@ -206,3 +206,23 @@ jobs:
             git commit -m "ci: auto-revert $short — main CI failed"
           fi
           git push origin HEAD:main
+
+  # The required status check of main. It used to call pyrlyn/ci's gate action, which no longer
+  # exists; this inline check does the same: fail unless every needed job succeeded.
+  gate:
+    permissions: {}
+    needs: [dart, pana, examples]
+    # always(): report failed or cancelled needs instead of reading a skipped gate as passing.
+    if: >-
+      always()
+      && (github.event_name != 'pull_request' || !github.event.pull_request.draft)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every needed job succeeded
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "needs: $RESULTS"
+          for result in $RESULTS; do
+            [ "$result" = success ] || { echo "::error::a needed job ended as $result"; exit 1; }
+          done
