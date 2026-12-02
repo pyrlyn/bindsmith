@@ -9,6 +9,8 @@
 # Dart SDK; Flutter is only there because package:jni requires it, so the JVM
 # end-to-end tests resolve jni in a throwaway Flutter project (P3-5).
 
+min_version = "2026.11.14"
+
 [tools]
 dart = "3.14.0"        # matches the SDK bundled with Flutter 3.50
 node = "24"            # TypeScript sidecar (.d.ts driver)
