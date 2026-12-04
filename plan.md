@@ -2,7 +2,7 @@
 https://github.com/listepo/bindsmith
 One bindsmith.yaml, six Flutter platforms. Generates Dart bindings for native APIs by driving official generators (ffigen, swiftgen, jnigen, winmd, dart-dbus) plus a TypeScript .d.ts driver, unified IR, review markers, one cross-platform facade.
 
-| # | Статус | Приоритет | Сложность | Готовность | Агент |
+| # | Status | Priority | Complexity | Readiness | Agent |
 | --- | --- | --- | --- | --- | --- |
 | P2-5 | in progress | P2 | 3 | 30% | Cursor / grok 4.6 |
 | P8-3 | in progress | P3 | 3 | 95% | Cursor / grok 4.6 |
