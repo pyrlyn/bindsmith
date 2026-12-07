@@ -44,7 +44,7 @@ jobs:
           sdk: 3.14.0
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: 26
       - run: dart pub get
       - run: npm ci
         working-directory: packages/bindsmith/tool/ts_sidecar
