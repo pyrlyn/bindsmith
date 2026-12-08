@@ -31,7 +31,7 @@ jobs:
         with:
           install: true
           cache: true
-          version: "2026.11.14"
+          version: "2026.12.0"
       - uses: dart-lang/setup-dart@v1
         if: runner.os == 'Windows'
         with:
